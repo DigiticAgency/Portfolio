@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Muhammad Shahbaz — Professional Graphic Designer & WordPress Developer. Building bold brands and high-performance websites."/>
+<meta name="keywords" content="graphic designer, wordpress developer, logo design, branding, UI UX, Pakistan"/>
+<meta property="og:title" content="Muhammad Shahbaz — Designer & Developer"/>
+<meta property="og:description" content="Crafting bold visual identities and high-performance WordPress experiences."/>
+<meta property="og:type" content="website"/>
+<title>Muhammad Shahbaz — Graphic Designer & WordPress Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #060608;
+    --gold: #E8C547;
+    --gold-dim: #b89a2a;
+    --white: #F2EFE9;
+    --grey: #9a9794;
+    --card-bg: #0f0f12;
+    --border: rgba(232,197,71,0.15);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black); color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    cursor: none; overflow-x: hidden;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    position:fixed; top:0; left:0; z-index:9999; pointer-events:none;
+    width:12px; height:12px; background:var(--gold);
+    border-radius:50%; transform:translate(-50%,-50%);
+    transition: transform .12s ease, background .2s;
+  }
+  #cursor-ring {
+    position:fixed; top:0; left:0; z-index:9998; pointer-events:none;
+    width:36px; height:36px; border:1.5px solid rgba(232,197,71,0.5);
+    border-radius:50%; transform:translate(-50%,-50%);
+    transition: transform .35s cubic-bezier(.25,.8,.25,1), width .3s, height .3s, border-color .3s;
+  }
+  body:has(a:hover) #cursor { transform:translate(-50%,-50%) scale(2.5); background:transparent; }
+  body:has(a:hover) #cursor-ring { width:60px; height:60px; border-color:var(--gold); }
+  body:has(button:hover) #cursor { transform:translate(-50%,-50%) scale(2.5); background:transparent; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:''; position:fixed; inset:0; z-index:1; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity:.035; mix-blend-mode:overlay;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:28px 60px; display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(to bottom,rgba(6,6,8,0.95) 0%,transparent 100%);
+    transition: backdrop-filter .4s, background .4s, padding .3s;
+  }
+  nav.scrolled {
+    background:rgba(6,6,8,0.92); backdrop-filter:blur(20px);
+    padding:18px 60px; border-bottom:1px solid var(--border);
+  }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; letter-spacing:.04em; color:var(--white); text-decoration:none; }
+  .nav-logo span { color:var(--gold); }
+  .nav-links { display:flex; gap:40px; list-style:none; }
+  .nav-links a { font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); text-decoration:none; transition:color .25s; position:relative; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transition:transform .3s; }
+  .nav-links a:hover { color:var(--white); }
+  .nav-links a:hover::after { transform:scaleX(1); }
+  .nav-cta { font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; padding:10px 24px; border:1px solid var(--gold); color:var(--gold); text-decoration:none; transition:all .3s; }
+  .nav-cta:hover { background:var(--gold); color:var(--black); }
+
+  /* ── HERO ── */
+  #hero { min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding:0 60px 80px; position:relative; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 70% 60% at 80% 30%,rgba(232,197,71,0.07) 0%,transparent 65%), radial-gradient(ellipse 40% 50% at 20% 80%,rgba(100,80,200,0.06) 0%,transparent 60%), var(--black); }
+  .hero-grid { position:absolute; inset:0; z-index:0; background-image:linear-gradient(rgba(232,197,71,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(232,197,71,0.04) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%); }
+  .hero-number { position:absolute; right:60px; top:50%; transform:translateY(-50%) rotate(90deg); font-family:'Bebas Neue',sans-serif; font-size:14rem; color:rgba(232,197,71,0.04); letter-spacing:.05em; user-select:none; white-space:nowrap; }
+  .hero-label { font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; position:relative; z-index:1; display:flex; align-items:center; gap:14px; opacity:0; animation:fadeUp .8s ease .3s forwards; }
+  .hero-label::before { content:''; width:40px; height:1px; background:var(--gold); }
+  .hero-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(3.5rem,9vw,9rem); line-height:.92; letter-spacing:-.02em; position:relative; z-index:1; opacity:0; animation:fadeUp .9s ease .5s forwards; }
+  .hero-title .outline { -webkit-text-stroke:1px rgba(242,239,233,0.3); color:transparent; }
+  .hero-bottom { display:flex; align-items:flex-end; justify-content:space-between; margin-top:60px; position:relative; z-index:1; opacity:0; animation:fadeUp .9s ease .8s forwards; }
+  .hero-desc { max-width:380px; color:var(--grey); line-height:1.7; font-size:.95rem; font-weight:300; }
+  .hero-desc strong { color:var(--white); font-weight:500; }
+  .hero-ctas { display:flex; gap:16px; }
+  .btn-primary { padding:14px 36px; background:var(--gold); color:var(--black); font-family:'Syne',sans-serif; font-weight:700; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; transition:all .3s; display:inline-block; border:none; cursor:none; }
+  .btn-primary:hover { background:var(--white); transform:translateY(-2px); }
+  .btn-secondary { padding:14px 36px; border:1px solid rgba(242,239,233,0.2); color:var(--white); font-family:'Syne',sans-serif; font-weight:600; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; transition:all .3s; display:inline-block; }
+  .btn-secondary:hover { border-color:var(--gold); color:var(--gold); }
+  .hero-scroll { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--grey); z-index:1; opacity:0; animation:fadeUp .9s ease 1.2s forwards; }
+  .scroll-line { width:1px; height:50px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  /* ── SECTION BASE ── */
+  section { padding:120px 60px; position:relative; }
+  .section-label { font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:flex; align-items:center; gap:14px; }
+  .section-label::before { content:''; width:30px; height:1px; background:var(--gold); }
+  .section-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2.4rem,5vw,4.5rem); line-height:1; letter-spacing:-.02em; margin-bottom:60px; }
+
+  /* ── MARQUEE ── */
+  .marquee-strip { border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:18px 0; overflow:hidden; background:rgba(232,197,71,0.02); }
+  .marquee-track { display:flex; gap:0; width:max-content; animation:marquee 22s linear infinite; }
+  .marquee-item { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:.1em; color:var(--grey); white-space:nowrap; padding:0 40px; display:flex; align-items:center; gap:40px; }
+  .marquee-item::after { content:'✦'; color:var(--gold); font-size:.9rem; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── ABOUT ── */
+  #about { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .about-image { width:100%; aspect-ratio:4/5; position:relative; background:var(--card-bg); border:1px solid var(--border); overflow:hidden; }
+  .about-image-inner { width:100%; height:100%; background:linear-gradient(135deg,#1a1a20 0%,#0f0f14 40%,rgba(232,197,71,0.05) 100%); display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:8rem; color:rgba(232,197,71,0.08); }
+  .about-image::after { content:''; position:absolute; bottom:-1px; right:-1px; width:80px; height:80px; border-right:3px solid var(--gold); border-bottom:3px solid var(--gold); }
+  .about-image::before { content:''; position:absolute; top:-1px; left:-1px; width:80px; height:80px; border-left:3px solid var(--gold); border-top:3px solid var(--gold); }
+  .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:1px; background:var(--border); }
+  .stat { background:var(--card-bg); padding:28px 24px; }
+  .stat-num { font-family:'Syne',sans-serif; font-weight:800; font-size:2.4rem; color:var(--gold); line-height:1; }
+  .stat-label { font-size:.75rem; color:var(--grey); margin-top:6px; letter-spacing:.08em; text-transform:uppercase; }
+  .about-text { color:var(--grey); line-height:1.8; font-size:.98rem; font-weight:300; }
+  .about-text + .about-text { margin-top:20px; }
+  .about-right .section-title { margin-bottom:30px; }
+  .about-highlight { font-family:'Syne',sans-serif; font-weight:700; font-size:1.25rem; color:var(--white); border-left:3px solid var(--gold); padding-left:20px; margin:36px 0; line-height:1.6; }
+  .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:40px; }
+  .skill-chip { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; padding:8px 16px; border:1px solid var(--border); color:var(--grey); transition:all .25s; }
+  .skill-chip:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* ── SERVICES ── */
+  #services { background:rgba(255,255,255,.012); }
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+  .service-card { background:var(--black); padding:50px 40px; position:relative; overflow:hidden; transition:background .3s; }
+  .service-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(232,197,71,0.04) 0%,transparent 60%); opacity:0; transition:opacity .4s; }
+  .service-card:hover { background:var(--card-bg); }
+  .service-card:hover::before { opacity:1; }
+  .service-num { font-family:'Bebas Neue',sans-serif; font-size:4rem; line-height:1; color:rgba(232,197,71,0.15); margin-bottom:30px; transition:color .3s; }
+  .service-card:hover .service-num { color:rgba(232,197,71,0.35); }
+  .service-icon { font-size:2rem; margin-bottom:20px; display:block; }
+  .service-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.3rem; margin-bottom:16px; color:var(--white); }
+  .service-desc { font-size:.88rem; color:var(--grey); line-height:1.75; font-weight:300; }
+  .service-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+  .service-tag { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 12px; background:rgba(232,197,71,0.08); color:var(--gold-dim); border:1px solid rgba(232,197,71,0.1); }
+
+  /* ── PORTFOLIO ── */
+  #portfolio .portfolio-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:60px; }
+  .portfolio-grid { display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:auto auto; gap:16px; }
+  .port-item { background:var(--card-bg); position:relative; overflow:hidden; cursor:none; }
+  .port-item:nth-child(1) { grid-column:span 7; }
+  .port-item:nth-child(2) { grid-column:span 5; }
+  .port-item:nth-child(3) { grid-column:span 4; }
+  .port-item:nth-child(4) { grid-column:span 8; }
+  .port-thumb { width:100%; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:5rem; letter-spacing:.05em; position:relative; overflow:hidden; transition:transform .6s cubic-bezier(.25,.8,.25,1); }
+  .port-item:nth-child(1) .port-thumb { background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%); color:rgba(232,197,71,0.2); }
+  .port-item:nth-child(2) .port-thumb { background:linear-gradient(135deg,#1a0a2e 0%,#2d1b69 60%,#0f0f14 100%); color:rgba(232,197,71,0.15); }
+  .port-item:nth-child(3) .port-thumb { background:linear-gradient(135deg,#0d2818 0%,#1a4a2e 60%,#0f0f14 100%); color:rgba(232,197,71,0.15); }
+  .port-item:nth-child(4) .port-thumb { background:linear-gradient(135deg,#2a1a0e 0%,#4a2e1a 50%,#1a0808 100%); color:rgba(232,197,71,0.18); }
+  .port-item:hover .port-thumb { transform:scale(1.04); }
+  .port-overlay { position:absolute; inset:0; background:rgba(6,6,8,0.82); display:flex; flex-direction:column; justify-content:flex-end; padding:28px; opacity:0; transition:opacity .4s; }
+  .port-item:hover .port-overlay { opacity:1; }
+  .port-cat { font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  .port-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.2rem; color:var(--white); margin-bottom:4px; }
+  .port-year { font-size:.78rem; color:var(--grey); }
+
+  /* ── PROCESS ── */
+  #process { background:rgba(255,255,255,.008); }
+  .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+  .process-step { padding:50px 36px; border-right:1px solid var(--border); position:relative; }
+  .process-step:last-child { border-right:none; }
+  .process-step::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .5s ease; }
+  .process-step:hover::before { transform:scaleX(1); }
+  .process-num { font-family:'Bebas Neue',sans-serif; font-size:5rem; color:rgba(232,197,71,0.1); line-height:1; margin-bottom:24px; }
+  .process-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:14px; color:var(--white); }
+  .process-desc { font-size:.85rem; color:var(--grey); line-height:1.75; font-weight:300; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .testi-card { background:var(--card-bg); padding:44px; border:1px solid var(--border); position:relative; transition:border-color .3s; }
+  .testi-card:hover { border-color:rgba(232,197,71,0.35); }
+  .testi-quote { font-family:'Syne',sans-serif; font-size:4rem; color:rgba(232,197,71,0.25); line-height:1; margin-bottom:20px; }
+  .testi-text { font-size:.95rem; color:var(--grey); line-height:1.8; font-weight:300; font-style:italic; margin-bottom:32px; }
+  .testi-author { display:flex; align-items:center; gap:16px; }
+  .testi-avatar { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,rgba(232,197,71,0.3),rgba(232,197,71,0.05)); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:.9rem; color:var(--gold); flex-shrink:0; }
+  .testi-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.95rem; color:var(--white); }
+  .testi-role { font-size:.75rem; color:var(--grey); margin-top:2px; }
+
+  /* ── CONTACT ── */
+  #contact { display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start; }
+  .contact-left .section-title { margin-bottom:24px; }
+  .contact-desc { font-size:.95rem; color:var(--grey); line-height:1.8; font-weight:300; margin-bottom:48px; }
+  .contact-details { display:flex; flex-direction:column; gap:20px; }
+  .contact-item { display:flex; align-items:center; gap:16px; }
+  .contact-icon { width:44px; height:44px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; transition:border-color .3s; }
+  .contact-item:hover .contact-icon { border-color:var(--gold); }
+  .contact-item-label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); }
+  .contact-item-val { font-size:.9rem; color:var(--white); margin-top:2px; }
+
+  /* ── FORM ── */
+  .contact-form { display:flex; flex-direction:column; gap:16px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; }
+  .form-group label { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--grey); }
+  .form-group input, .form-group textarea, .form-group select {
+    background:var(--card-bg); border:1px solid var(--border); color:var(--white);
+    padding:14px 18px; font-family:'DM Sans',sans-serif; font-size:.9rem;
+    outline:none; transition:border-color .3s; resize:none; appearance:none; width:100%;
+  }
+  .form-group select option { background:var(--card-bg); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--gold); }
+  .form-group textarea { min-height:130px; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(154,151,148,0.5); }
+  .submit-btn { width:100%; padding:16px; background:var(--gold); color:var(--black); font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; letter-spacing:.08em; text-transform:uppercase; border:none; cursor:none; transition:all .3s; margin-top:8px; }
+  .submit-btn:hover { background:var(--white); }
+  .submit-btn:disabled { opacity:.6; cursor:not-allowed; }
+  .form-note { font-size:.75rem; color:var(--grey); margin-top:12px; text-align:center; }
+
+  /* Form feedback */
+  .form-success { display:none; background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.3); padding:24px; text-align:center; }
+  .form-success.show { display:block; }
+  .form-success-icon { font-size:2rem; margin-bottom:12px; }
+  .form-success-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; color:var(--white); margin-bottom:8px; }
+  .form-success-text { font-size:.85rem; color:var(--grey); }
+  .form-error { display:none; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); padding:16px; margin-top:12px; font-size:.85rem; color:#f87171; text-align:center; }
+  .form-error.show { display:block; }
+
+  /* ── FOOTER ── */
+  footer { padding:60px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .footer-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; color:var(--white); }
+  .footer-logo span { color:var(--gold); }
+  .footer-copy { font-size:.78rem; color:var(--grey); }
+  .footer-social { display:flex; gap:16px; }
+  .social-link { width:40px; height:40px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--grey); font-size:.85rem; transition:all .3s; font-family:'Syne',sans-serif; font-weight:700; }
+  .social-link:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* ── AVAILABILITY BADGE ── */
+  .avail-badge { position:fixed; bottom:36px; right:36px; z-index:90; background:var(--card-bg); border:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; gap:12px; font-size:.75rem; color:var(--white); letter-spacing:.05em; }
+  .avail-dot { width:8px; height:8px; border-radius:50%; background:#4ade80; animation:pulse 2s ease-in-out infinite; flex-shrink:0; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.4)} 50%{box-shadow:0 0 0 8px rgba(74,222,128,0)} }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:.1s; }
+  .reveal-delay-2 { transition-delay:.2s; }
+  .reveal-delay-3 { transition-delay:.3s; }
+  .reveal-delay-4 { transition-delay:.4s; }
+  .cursor-blink { animation:blink .75s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1024px){
+    nav,section,footer { padding-left:32px; padding-right:32px; }
+    #hero { padding-left:32px; padding-right:32px; }
+    #about, #contact { grid-template-columns:1fr; gap:60px; }
+    .services-grid { grid-template-columns:1fr 1fr; }
+    .process-grid { grid-template-columns:1fr 1fr; }
+    .port-item:nth-child(1),.port-item:nth-child(2),.port-item:nth-child(3),.port-item:nth-child(4) { grid-column:span 12; }
+    .testimonials-grid { grid-template-columns:1fr; }
+    .hero-number { display:none; }
+  }
+  @media(max-width:680px){
+    .services-grid,.process-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+    .hero-bottom { flex-direction:column; gap:32px; align-items:flex-start; }
+    footer { flex-direction:column; gap:20px; text-align:center; }
+    .avail-badge { bottom:20px; right:20px; font-size:.7rem; padding:10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div class="avail-badge">
+  <div class="avail-dot"></div>
+  Available for projects
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">MS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">MS</div>
+  <div class="hero-label">Portfolio 2025</div>
+  <h1 class="hero-title">
+    Muhammad<br>
+    <span class="outline">Shahbaz</span><br>
+    <span id="typed-text" style="color:var(--gold)"></span><span class="cursor-blink" style="color:var(--gold)">|</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Crafting <strong>bold visual identities</strong> and building <strong>high-performance WordPress experiences</strong> that don't just look good — they convert, engage, and endure.
+    </p>
+    <div class="hero-ctas">
+      <a href="#portfolio" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-secondary">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item">Graphic Design</div>
+    <div class="marquee-item">WordPress Development</div>
+    <div class="marquee-item">Brand Identity</div>
+    <div class="marquee-item">UI / UX Design</div>
+    <div class="marquee-item">Logo Design</div>
+    <div class="marquee-item">WooCommerce</div>
+    <div class="marquee-item">Print Design</div>
+    <div class="marquee-item">Web Design</div>
+    <div class="marquee-item">Graphic Design</div>
+    <div class="marquee-item">WordPress Development</div>
+    <div class="marquee-item">Brand Identity</div>
+    <div class="marquee-item">UI / UX Design</div>
+    <div class="marquee-item">Logo Design</div>
+    <div class="marquee-item">WooCommerce</div>
+    <div class="marquee-item">Print Design</div>
+    <div class="marquee-item">Web Design</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="about-image">
+      <div class="about-image-inner">MS</div>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Projects Done</div></div>
+      <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Industries Served</div></div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="section-title reveal">Design is not decoration. <em style="color:var(--gold);font-style:normal">It's strategy.</em></h2>
+    <p class="about-text reveal">I'm Muhammad Shahbaz — a professional graphic designer and WordPress developer based in Pakistan. I combine sharp visual instincts with technical precision to build brands and websites that stand out in crowded markets.</p>
+    <div class="about-highlight reveal">"Every pixel I place and every line of code I write is a deliberate decision in service of your goals."</div>
+    <p class="about-text reveal">From early-stage startups needing their first identity, to established businesses ready for a rebrand — I bring clarity, creativity, and craftsmanship to every project.</p>
+    <div class="skills-row reveal">
+      <span class="skill-chip">Adobe Photoshop</span>
+      <span class="skill-chip">Illustrator</span>
+      <span class="skill-chip">Figma</span>
+      <span class="skill-chip">WordPress</span>
+      <span class="skill-chip">Elementor</span>
+      <span class="skill-chip">WooCommerce</span>
+      <span class="skill-chip">InDesign</span>
+      <span class="skill-chip">After Effects</span>
+      <span class="skill-chip">PHP / CSS</span>
+      <span class="skill-chip">SEO Basics</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">What I Do</div>
+  <h2 class="section-title reveal">Services that <span style="color:var(--gold)">deliver results</span></h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">✦</span>
+      <div class="service-name">Brand Identity Design</div>
+      <p class="service-desc">Comprehensive visual identities — logo systems, color palettes, typography, brand guidelines and collateral that tell your story at a glance.</p>
+      <div class="service-tags"><span class="service-tag">Logo Design</span><span class="service-tag">Brand Guide</span><span class="service-tag">Stationery</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">◈</span>
+      <div class="service-name">WordPress Development</div>
+      <p class="service-desc">Custom WordPress websites — from pixel-perfect design to fast, secure, SEO-ready builds. Theme customization, plugin integration, WooCommerce stores.</p>
+      <div class="service-tags"><span class="service-tag">Custom Themes</span><span class="service-tag">WooCommerce</span><span class="service-tag">Elementor</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">◉</span>
+      <div class="service-name">UI / UX Design</div>
+      <p class="service-desc">Intuitive, beautiful interfaces designed around your users. Wireframes, prototypes, and polished high-fidelity designs for web and mobile.</p>
+      <div class="service-tags"><span class="service-tag">Figma</span><span class="service-tag">Prototyping</span><span class="service-tag">User Research</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">❋</span>
+      <div class="service-name">Print & Marketing Design</div>
+      <p class="service-desc">Brochures, flyers, banners, business cards, and packaging that are designed to impress in the physical world and drive real-world results.</p>
+      <div class="service-tags"><span class="service-tag">Print-Ready</span><span class="service-tag">Brochures</span><span class="service-tag">Packaging</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">⬡</span>
+      <div class="service-name">Social Media Design</div>
+      <p class="service-desc">Scroll-stopping social media kits — posts, stories, reels thumbnails, and ads that maintain brand consistency and maximize engagement.</p>
+      <div class="service-tags"><span class="service-tag">Instagram</span><span class="service-tag">Facebook Ads</span><span class="service-tag">Content Kits</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <span class="service-icon">▲</span>
+      <div class="service-name">Website Redesign & SEO</div>
+      <p class="service-desc">Transform outdated websites into modern, fast-loading experiences with on-page SEO, improved UX, and conversion-focused layouts.</p>
+      <div class="service-tags"><span class="service-tag">Redesign</span><span class="service-tag">On-Page SEO</span><span class="service-tag">Speed Opt.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label reveal">Selected Work</div>
+      <h2 class="section-title reveal" style="margin-bottom:0">Recent <span style="color:var(--gold)">Projects</span></h2>
+    </div>
+    <a href="#contact" class="btn-secondary reveal">Start a Project</a>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="port-item">
+      <div class="port-thumb">BRAND</div>
+      <div class="port-overlay">
+        <div class="port-cat">Brand Identity</div>
+        <div class="port-name">TechVantage — Corporate Brand System</div>
+        <div class="port-year">2024</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-thumb">WP</div>
+      <div class="port-overlay">
+        <div class="port-cat">WordPress Dev</div>
+        <div class="port-name">Luxora E-Commerce Store</div>
+        <div class="port-year">2024</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-thumb">UI</div>
+      <div class="port-overlay">
+        <div class="port-cat">UI / UX Design</div>
+        <div class="port-name">FinTrack Mobile Dashboard</div>
+        <div class="port-year">2024</div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-thumb">PRINT</div>
+      <div class="port-overlay">
+        <div class="port-cat">Print & Packaging</div>
+        <div class="port-name">Amara Cosmetics — Full Packaging Line</div>
+        <div class="port-year">2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">How I Work</div>
+  <h2 class="section-title reveal">A process built for <span style="color:var(--gold)">clarity</span></h2>
+  <div class="process-grid reveal">
+    <div class="process-step">
+      <div class="process-num">01</div>
+      <div class="process-title">Discovery</div>
+      <p class="process-desc">Deep-dive into your business, goals, audience, and competitors. We align on vision before a single design decision is made.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">02</div>
+      <div class="process-title">Strategy & Concept</div>
+      <p class="process-desc">Mood boards, concept directions, and creative briefs. You pick a direction with full confidence before we build anything.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">03</div>
+      <div class="process-title">Design & Build</div>
+      <p class="process-desc">Iterative design with regular check-ins. Full transparency at every stage. Revisions included until you're completely satisfied.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">04</div>
+      <div class="process-title">Deliver & Support</div>
+      <p class="process-desc">Final files, full handover, and post-launch support. Your success doesn't end at delivery — neither does my commitment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Testimonials</div>
+  <h2 class="section-title reveal">What clients <span style="color:var(--gold)">say</span></h2>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Shahbaz completely transformed our brand. The new identity is bold, modern, and exactly what we needed to compete in our market. He worked fast, communicated clearly, and nailed it on the second revision.</p>
+      <div class="testi-author"><div class="testi-avatar">AR</div><div><div class="testi-name">Ahmad Raza</div><div class="testi-role">CEO, TechVantage Solutions</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Our WooCommerce store went from embarrassing to industry-leading in 6 weeks. Shahbaz handled everything — design, development, speed optimization, and even helped with basic SEO. Exceptional value.</p>
+      <div class="testi-author"><div class="testi-avatar">SK</div><div><div class="testi-name">Sara Khan</div><div class="testi-role">Founder, Luxora Fashion</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">If you need a designer who thinks strategically — not just aesthetically — Shahbaz is your person. He pushed back on one of my bad ideas and the final product was infinitely better for it.</p>
+      <div class="testi-author"><div class="testi-avatar">MB</div><div><div class="testi-name">M. Bilal</div><div class="testi-role">Marketing Director, FinTrack</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-4">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Third project with Shahbaz and he keeps getting better. The packaging design for our cosmetics line was absolutely stunning. Every retailer who sees it comments on it. Best investment we made.</p>
+      <div class="testi-author"><div class="testi-avatar">NA</div><div><div class="testi-name">Nadia Alam</div><div class="testi-role">Creative Director, Amara Cosmetics</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Let's build something <span style="color:var(--gold)">great</span></h2>
+    <p class="contact-desc reveal">Have a project in mind? I'd love to hear about it. Send a message and I'll get back to you within 24 hours.</p>
+    <div class="contact-details reveal">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <!-- ✏️ UPDATE: Replace with your real email -->
+          <div class="contact-item-val">shahbaz@yourdesigns.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◎</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-val">Pakistan — Available Worldwide</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⬡</div>
+        <div>
+          <div class="contact-item-label">Availability</div>
+          <div class="contact-item-val" style="color:#4ade80">Open to new projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right reveal">
+    <!-- SUCCESS STATE -->
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✓</div>
+      <div class="form-success-title">Message Sent!</div>
+      <p class="form-success-text">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+    </div>
+
+    <!-- CONTACT FORM — powered by Web3Forms (free, goes to your email) -->
+    <div class="contact-form" id="contactForm">
+      <!--
+        HOW TO ACTIVATE (2 minutes):
+        1. Go to https://web3forms.com
+        2. Enter YOUR email address → click "Create Access Key"
+        3. Copy the key and replace "YOUR_WEB3FORMS_ACCESS_KEY" below
+        That's it — form submissions land in your inbox instantly!
+      -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" id="accessKey"/>
+      <input type="hidden" name="subject" value="New Portfolio Inquiry from Website"/>
+      <input type="hidden" name="from_name" value="Muhammad Shahbaz Portfolio"/>
+      <input type="checkbox" name="botcheck" style="display:none"/>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="fname" name="name" placeholder="John Doe" required/>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="femail" name="email" placeholder="john@company.com" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select name="service" id="fservice">
+          <option value="">Select a service...</option>
+          <option>Brand Identity Design</option>
+          <option>WordPress Development</option>
+          <option>UI / UX Design</option>
+          <option>Print & Marketing Design</option>
+          <option>Social Media Design</option>
+          <option>Website Redesign & SEO</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Budget Range</label>
+        <select name="budget" id="fbudget">
+          <option value="">Select budget range...</option>
+          <option>Under $500</option>
+          <option>$500 – $1,500</option>
+          <option>$1,500 – $5,000</option>
+          <option>$5,000+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Details *</label>
+        <textarea id="fmessage" name="message" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
+      </div>
+
+      <button type="button" class="btn-primary submit-btn" id="submitBtn" onclick="sendMessage()">
+        Send Message →
+      </button>
+      <div class="form-error" id="formError">Something went wrong. Please try again or email me directly.</div>
+      <p class="form-note">I typically respond within 24 hours · All conversations are confidential</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Muhammad Shahbaz<span>.</span></div>
+  <div class="footer-copy">© 2025 Muhammad Shahbaz. All rights reserved.</div>
+  <div class="footer-social">
+    <!-- ✏️ UPDATE: Replace # with your real profile URLs -->
+    <a href="#" class="social-link" title="Behance">Be</a>
+    <a href="#" class="social-link" title="LinkedIn">Li</a>
+    <a href="#" class="social-link" title="Dribbble">Dr</a>
+    <a href="#" class="social-link" title="Instagram">Ig</a>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+/* ── NAV ── */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+/* ── TYPEWRITER ── */
+const words = ['Designer.','Developer.','Creator.','Strategist.'];
+let wi=0,ci=0,del=false;
+const el = document.getElementById('typed-text');
+function type(){
+  const w=words[wi];
+  if(!del){ el.textContent=w.slice(0,++ci); if(ci===w.length){del=true;setTimeout(type,1800);return;} }
+  else { el.textContent=w.slice(0,--ci); if(ci===0){del=false;wi=(wi+1)%words.length;setTimeout(type,400);return;} }
+  setTimeout(type,del?55:95);
+}
+setTimeout(type,1400);
+
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+/* ── HERO PARALLAX ── */
+document.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*20;
+  const y=(e.clientY/window.innerHeight-.5)*20;
+  const g = document.querySelector('.hero-grid');
+  if(g) g.style.transform=`translate(${x*.4}px,${y*.4}px)`;
+});
+
+/* ── CONTACT FORM — Web3Forms ── */
+async function sendMessage(){
+  const btn = document.getElementById('submitBtn');
+  const errEl = document.getElementById('formError');
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const message = document.getElementById('fmessage').value.trim();
+  const accessKey = document.getElementById('accessKey').value;
+
+  errEl.classList.remove('show');
+
+  if(!name || !email || !message){
+    errEl.textContent = 'Please fill in all required fields.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  if(accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY'){
+    errEl.textContent = 'Form not configured yet. Please set up Web3Forms access key.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  const payload = {
+    access_key: accessKey,
+    subject: 'New Portfolio Inquiry from Website',
+    from_name: 'Muhammad Shahbaz Portfolio',
+    name,
+    email,
+    service: document.getElementById('fservice').value || 'Not specified',
+    budget: document.getElementById('fbudget').value || 'Not specified',
+    message
+  };
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    if(data.success){
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    } else {
+      throw new Error(data.message || 'Submission failed');
+    }
+  } catch(err){
+    errEl.textContent = 'Something went wrong. Please try again or email me directly.';
+    errEl.classList.add('show');
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
